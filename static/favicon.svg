@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<title>Yor · Favicon</title>
+<defs><linearGradient id="tile" x1="0.3" y1="0" x2=".68" y2="1"><stop offset="0" stop-color="#FAFBFF"/><stop offset="1" stop-color="#DDE2F0"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="64" height="64" rx="14" fill="#EFF1FB" />
+<g transform="translate(4 4) scale(0.875)">
+<path id="keyline" d="M32 20Q40 20 42 10A10 10 0 0 1 62 12Q60 31 42 38V52A10 10 0 0 1 22 52V38Q4 31 2 12A10 10 0 0 1 22 10Q24 20 32 20Z" fill="#FFFFFF" />
+<path id="left" d="M32 24Q20 24 19 11A7 7 0 0 0 5 13Q7 38 32 38Z" fill="#103DDF" />
+<path id="right" d="M32 24Q44 24 45 11A7 7 0 0 1 59 13Q57 38 32 38Z" fill="#D938A4" />
+<path id="stem" d="M24 36Q32 38 40 36V52A8 8 0 0 1 24 52Z" fill="#351990" />
+</g>
+
+</svg>

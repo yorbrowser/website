@@ -1,0 +1,25 @@
+server {
+  listen 80; listen [::]:80;
+  server_name _; root /usr/share/nginx/html;
+  server_tokens off; access_log off; absolute_redirect off;
+  gzip_static on; charset utf-8;
+  if ($host = www.yorbrowser.com) { return 301 https://yorbrowser.com$request_uri; }
+  add_header Content-Security-Policy "default-src 'none'; script-src 'self' 'sha256-@BOOT@'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" always;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy strict-origin-when-cross-origin always;
+  add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+  add_header Strict-Transport-Security "max-age=31536000" always;
+  add_header Cache-Control $cache always;
+  error_page 404 /404.html;
+  location ~ ^/(.+)\.html$ { internal; }
+  location ~ ^/(.+)/$ { return 301 /$1; }
+  location / { try_files $uri $uri.html $uri/index.html =404; }
+  location = / { try_files /index.html =404; }
+}
+map $uri $cache {
+  default "no-cache";
+  ~^/fonts/ "public, max-age=31536000, immutable";
+  ~^/img/ "public, max-age=604800";
+  ~\.(css|js)$ "public, max-age=31536000, immutable";
+}
+types { application/manifest+json webmanifest; }
