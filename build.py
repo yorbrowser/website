@@ -2,7 +2,7 @@
 """Builds the site into dist/: every page in English and French, the sitemap, and the server's configuration."""
 import base64, gzip, hashlib, html, json, pathlib, re, shutil, sys
 import data as D
-from data import SITE, REPO, FILES, BASE
+from data import SITE, REPO, DISCORD, FILES, BASE
 from pages import PAGES, T
 
 HERE = pathlib.Path(__file__).parent
@@ -10,6 +10,7 @@ OUT = HERE / "dist"
 e = html.escape
 SRC = lambda n: (HERE / "static" / n).read_bytes()
 stamp = lambda n: f"/{n}?v={hashlib.sha256(SRC(n)).hexdigest()[:8]}"
+DC = '<svg viewBox="0 0 640 512" fill="currentColor" aria-hidden="true"><path d="M524.531 69.836a1.5 1.5 0 0 0-.764-.7A485.065 485.065 0 0 0 404.081 32.03a1.816 1.816 0 0 0-1.923.91 337.461 337.461 0 0 0-14.9 30.6 447.848 447.848 0 0 0-134.426 0 309.541 309.541 0 0 0-15.135-30.6 1.89 1.89 0 0 0-1.924-.91A483.689 483.689 0 0 0 116.085 69.137a1.712 1.712 0 0 0-.788.676C39.068 183.651 18.186 294.69 28.43 404.354a2.016 2.016 0 0 0 .765 1.375A487.666 487.666 0 0 0 176.02 479.918a1.9 1.9 0 0 0 2.063-.676A348.2 348.2 0 0 0 208.12 430.4a1.86 1.86 0 0 0-1.019-2.588 321.173 321.173 0 0 1-45.868-21.853 1.885 1.885 0 0 1-.185-3.126c3.082-2.309 6.166-4.711 9.109-7.137a1.819 1.819 0 0 1 1.9-.256c96.229 43.917 200.41 43.917 295.5 0a1.812 1.812 0 0 1 1.924.233c2.944 2.426 6.027 4.851 9.132 7.16a1.884 1.884 0 0 1-.162 3.126 301.407 301.407 0 0 1-45.89 21.83 1.875 1.875 0 0 0-1 2.611 391.055 391.055 0 0 0 30.014 48.815 1.864 1.864 0 0 0 2.063.7A486.048 486.048 0 0 0 610.7 405.729a1.882 1.882 0 0 0 .765-1.352C623.729 277.594 590.933 167.465 524.531 69.836ZM222.491 337.58c-28.972 0-52.844-26.587-52.844-59.239S193.056 219.1 222.491 219.1c29.665 0 53.306 26.82 52.843 59.239 0 32.652-23.41 59.239-52.843 59.239Zm195.38 0c-28.971 0-52.843-26.587-52.843-59.239S388.437 219.1 417.871 219.1c29.667 0 53.307 26.82 52.844 59.239 0 32.652-23.177 59.239-52.844 59.239Z"/></svg>'
 GH = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8a10.4 10.4 0 0 0-3.3 20.3c.5.1.7-.2.7-.5v-1.9c-2.9.6-3.5-1.2-3.5-1.2-.5-1.2-1.2-1.5-1.2-1.5-.9-.7.1-.7.1-.7 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.2-4.7-5.1 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a9.8 9.8 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.4 4.8-4.7 5.1.4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A10.4 10.4 0 0 0 12 1.8Z"/></svg>'
 WIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.2 10.6 4v7.6H3zM11.8 3.8 21 2.4v9.2h-9.2zM3 12.6h7.6v7.6L3 19zM11.8 12.6H21v9.2l-9.2-1.4z"/></svg>'
 TUX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3.5"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></svg>'
@@ -91,7 +92,7 @@ strip = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))
 def schema(key, lang):
     p, t = PAGES[key][lang], T[lang]; here = SITE + p["url"]
     graph = [
-        {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Yor Browser", "alternateName": ["Yor", "yorbrowser"], "url": f"{SITE}/", "logo": {"@type": "ImageObject", "url": f"{SITE}/img/icon-512.png", "width": 512, "height": 512}, "sameAs": ["https://github.com/yorbrowser", REPO]},
+        {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Yor Browser", "alternateName": ["Yor", "yorbrowser"], "url": f"{SITE}/", "logo": {"@type": "ImageObject", "url": f"{SITE}/img/icon-512.png", "width": 512, "height": 512}, "sameAs": ["https://github.com/yorbrowser", REPO, DISCORD]},
         {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "Yor Browser", "alternateName": ["Yor", "yorbrowser", "yorbrowser.com"], "url": f"{SITE}/", "inLanguage": ["en", "fr"], "publisher": {"@id": f"{SITE}/#org"}},
         {"@type": "WebPage", "@id": here, "url": here, "name": p["title"], "description": p["desc"], "inLanguage": lang, "isPartOf": {"@id": f"{SITE}/#site"}, "dateModified": D.BUILT},
     ]
@@ -137,18 +138,18 @@ def page(key, lang):
 <header class="top"><div class="brand"><a href="{url("home", lang)}">{small("t")}Yor</a></div>
 <nav aria-label="{t["nav"]}"><i class="glide"></i>{menu(t["product"], ("features", "keys", "news"), "commandbar")}{menu(t["arc"], ARC, "split")}{plain("compare")}{plain("faq")}</nav>
 <button type="button" class="addr" data-ask>{LENS.replace("<svg", '<svg width="14" height="14"')}<span>yorbrowser.com<b>{p["url"] if len(p["url"]) > 1 else ""}</b><i class="sr"> · {t["find"]}</i></span><small>Ctrl K</small><i class="read"></i></button>
-<a class="ico" href="{url(key, other)}" hreflang="{other}" lang="{other}" aria-label="{other.upper()}, {T[other]["name"]}">{other.upper()}</a><a class="ico" href="{REPO}" aria-label="GitHub" title="GitHub">{GH}</a>
+<a class="ico" href="{url(key, other)}" hreflang="{other}" lang="{other}" aria-label="{other.upper()}, {T[other]["name"]}">{other.upper()}</a><a class="ico" href="{REPO}" aria-label="GitHub" title="GitHub">{GH}</a><a class="ico" href="{DISCORD}" aria-label="Discord" title="Discord">{DC}</a>
 <a class="get" href="{url("download", lang)}">{t["getit"]}</a><button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="{t["menu"]}">{MENU}</button></header>
 <div class="veil"></div>
 <div class="frame" aria-hidden="true"></div>
 <div class="side" id="side" role="region" aria-label="{t["links"]}">
 <div class="brand"><a href="{url("home", lang)}">{small("s")}Yor</a><a class="lang" href="{url(key, other)}" hreflang="{other}" lang="{other}">{T[other]["name"]}</a></div>
-<nav aria-label="{t["links"]}"><ul>{"".join(map(row, PINNED))}</ul><hr><ul>{row("download")}{"".join(map(row, TODAY))}<li><a class="row" href="{REPO}">{GH}GitHub</a></li></ul></nav>
+<nav aria-label="{t["links"]}"><ul>{"".join(map(row, PINNED))}</ul><hr><ul>{row("download")}{"".join(map(row, TODAY))}<li><a class="row" href="{REPO}">{GH}GitHub</a></li><li><a class="row" href="{DISCORD}">{DC}Discord</a></li></ul></nav>
 </div>
 <main id="page" tabindex="-1">
 """
     foot = f"""</main>
-<footer><div class="wrap foot"><p>{fill(t["foot"], lang)}</p><div class="dock" role="group" aria-label="{t["dock"]}">{spaces}</div><ul>{"".join(f'<li><a href="{url(k, lang)}">{PAGES[k][lang]["tab"]}</a></li>' for k in ("download", "features", "compare", *ARC, "keys", "faq", "privacy", "legal", "news"))}<li><a href="{REPO}">GitHub</a></li><li><a href="{REPO}/issues">{t["bug"]}</a></li></ul></div></footer>
+<footer><div class="wrap foot"><p>{fill(t["foot"], lang)}</p><div class="dock" role="group" aria-label="{t["dock"]}">{spaces}</div><ul>{"".join(f'<li><a href="{url(k, lang)}">{PAGES[k][lang]["tab"]}</a></li>' for k in ("download", "features", "compare", *ARC, "keys", "faq", "privacy", "legal", "news"))}<li><a href="{REPO}">GitHub</a></li><li><a href="{DISCORD}">Discord</a></li><li><a href="{REPO}/issues">{t["bug"]}</a></li></ul></div></footer>
 <dialog class="k" aria-label="{t["find"]}"><input type="text" placeholder="{t["ask"]}" aria-label="{t["find"]}" autocomplete="off" spellcheck="false"><ul>{find}</ul></dialog>
 </body></html>"""
     curl = lambda x: re.sub(r"(?<=[^\W\d_])'(?=[^\W\d_])", "\u2019", x)
