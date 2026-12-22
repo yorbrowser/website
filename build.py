@@ -65,8 +65,6 @@ def link(m, lang, key=None):
     if k in ("qa", "homefaq"): return faq(PAGES[key][lang]["qa"])
     if k.startswith("get"): return get(lang, k[3:])
     if k.startswith("bigy"): return bigy(k)
-    if k.startswith("pill:"):
-        g, name = k[5:].split("|"); return f'{glyph(g)}{name}'
     return {"repo": REPO, "version": D.VERSION, "alpha": D.ALPHA, "tag": D.TAG, "win": WIN, "tux": TUX, "lens": LENS, "sums": BASE + "SHA256SUMS", "release": f"{REPO}/releases/tag/{D.TAG}"}.get(k) or glyph(k[2:])
 def fill(s, lang, key=None):
     for _ in range(3): s = re.sub(r"\{\{([^{}]+)\}\}", lambda m: link(m, lang, key), s)

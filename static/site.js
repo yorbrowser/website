@@ -58,8 +58,6 @@ if (root.classList.contains("anim")) {
   const live = [];
   const each = (s, fn) => $$(s).forEach((e) => live.push([e, fn]));
   each(".hero", (e) => { const y = TOP - e.getBoundingClientRect().top; set(e, "--p", clamp(y / (innerHeight * .9))); set(e, "--up", ease(clamp(y / (innerHeight * .55)))); });
-  const hero = $(".hero");
-  if (hero && matchMedia("(hover: hover)").matches) { let x = 0, y = 0, tx = 0, ty = 0, going = false; const step = () => { x += (tx - x) * .08; y += (ty - y) * .08; hero.style.setProperty("--mx", x.toFixed(3)); hero.style.setProperty("--my", y.toFixed(3)); if (Math.abs(tx - x) + Math.abs(ty - y) > .004) requestAnimationFrame(step); else going = false; }; hero.addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; if (!going) { going = true; requestAnimationFrame(step); } }); }
   each(".end", (e) => { const r = e.getBoundingClientRect(); set($(".bigy", e), "--p", 1 - ease(clamp((innerHeight - r.top) / Math.min(r.height, innerHeight)))); });
   each(".spaces", (e) => {
     const p = through(e), r = e.getBoundingClientRect(), shots = $$(".shot", e), items = $$("li", e), n = shots.length, now = Math.min(n - 1, Math.floor(p * n * .999 + .12));

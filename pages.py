@@ -16,7 +16,7 @@ T = {
 
 HOME = """
 <section class="hero">{{{{bigyh}}}}<div class="say"><h1>{h1}</h1><p>{intro}</p><div class="acts">{{{{get}}}}<a class="btn quiet" href="{{{{features}}}}">{see}</a></div><small>{fine}</small></div>
-<div class="loose" aria-hidden="true">{loose}</div>{{{{shot:home|{a1}|eager}}}}</section>
+{{{{shot:home|{a1}|eager}}}}</section>
 <section class="scene spaces" style="--tall:420vh"><div class="pin"><div class="wrap steps"><div><h2>{s1}</h2><ol>{steps}</ol></div><div class="stack">{{{{shot:home|{a1}|lazy|blue}}}}{{{{shot:work|{a2}|lazy|pink}}}}{{{{shot:reading|{a3}|lazy|violet}}}}{{{{shot:night|{a4}|lazy|night}}}}</div></div></div></section>
 <section class="scene cmd" data-type="{typed}" style="--tall:240vh"><div class="pin"><div class="wrap"><h2>{c1}</h2><p>{c2}</p>
 <div class="bar" aria-hidden="true"><div class="q">{{{{lens}}}}<span class="typed">{typed}</span><u></u></div>{res}</div><button type="button" class="try" data-ask>{c3}</button></div></div></section>
@@ -30,7 +30,6 @@ HOME = """
 IMG = lambda n: f'<img src="/img/{n}-1400.webp" srcset="/img/{n}-800.webp 800w, /img/{n}-1400.webp 1400w, /img/{n}-2400.webp 2400w" sizes="(max-width: 900px) 92vw, 1000px" width="2400" height="1500" alt="" loading="lazy" decoding="async">'
 def home(c):
     c = dict(c)
-    c["loose"] = "".join(f'<span style="--l:{x};--t:{y};--d:{d};--r:{r}deg">{{{{pill:{g}|{n}}}}}</span>' for (g, n, _, _), (x, y, d, r) in zip(c["tabs"], ((-41, 25, 1.5, -5), (37, 19, .8, 4), (-40, 47, .7, 4), (38, 44, 1.6, -4), (-37, 67, 1.1, -3))))
     c["steps"] = "".join(f'<li style="--c:{k}"><b>{a}</b>{b}</li>' for k, (a, b) in zip(("#103ddf", "#f660c8", "#7948cf", "#5734b9"), c["steps"]))
     c["res"] = "".join(f'<div class="res{" sel" if not i else ""}" data-find="{f}">{{{{g:{g}}}}}{n}<span>{w}</span></div>' for i, (g, n, w, f) in enumerate(c["res"]))
     c["tabs"] = "".join(f'<div class="row"{" data-go" if go else ""}>{{{{g:{g}}}}}{n}<small>{w}</small></div>' for g, n, w, go in c["tabs"])
@@ -39,7 +38,7 @@ def home(c):
     return HOME.format(**c)
 
 EN = home(dict(
- h1="<span>Arc is gone.</span> Keep the sidebar.", intro="Yor is a free, open-source browser for Windows and Linux. Your tabs live on the side, your projects in spaces, and yesterday's mess in the archive.",
+ h1="<span>Arc is gone.</span> Keep the sidebar.", intro="A free, open-source browser for Windows and Linux, with your tabs on the side.",
  see="See what works", fine="Alpha {{alpha}} · Windows 10 and 11, Linux · 64-bit Intel and AMD",
  a1="Yor's window: a blue sidebar with favorites, pinned tabs and a folder, beside a page", a2="The Work space in pink, with a project board open", a3="The Reading space in violet, with an article open", a4="A dark space at night, with an article open", a5="Two pages side by side in Yor",
  s1="One space per thing you do", steps=[("Home", "Its favorites, pinned tabs and folders."), ("Work", "Another space, other tabs, another colour."), ("Reading", "Alt 3 brings you here. So does a swipe."), ("Night", "Each space can be light or dark.")],
@@ -53,7 +52,7 @@ EN = home(dict(
  n1="What isn't there yet", missing=["Page translation", "The see-through window", "Computers with an ARM processor", "A signed Windows installer: Windows shows a warning", "AI features, and none are planned for now"], n2="What works, and what works partly",
  q1="Questions", q2="All the questions", e1="Make it yours."))
 FR = home(dict(
- h1="<span>Arc, c'est fini.</span> Gardez la barre latérale.", intro="Yor est un navigateur gratuit et open source pour Windows et Linux. Vos onglets sont sur le côté, vos projets dans des espaces, et le bazar d'hier dans l'archive.",
+ h1="<span>Arc, c'est fini.</span> Gardez la barre latérale.", intro="Un navigateur gratuit et open source pour Windows et Linux, avec vos onglets sur le côté.",
  see="Voir ce qui marche", fine="Alpha {{alpha}} · Windows 10 et 11, Linux · Intel et AMD 64 bits",
  a1="La fenêtre de Yor : une barre latérale bleue avec favoris, onglets épinglés et dossier, à côté d'une page", a2="L'espace Travail en rose, avec un tableau de projet ouvert", a3="L'espace Lecture en violet, avec un article ouvert", a4="Un espace sombre pour la nuit, avec un article ouvert", a5="Deux pages côte à côte dans Yor",
  s1="Un espace pour chaque chose", steps=[("Maison", "Ses favoris, ses onglets épinglés, ses dossiers."), ("Travail", "Un autre espace, d'autres onglets, une autre couleur."), ("Lecture", "Alt 3 vous y amène. Un glissement aussi."), ("Nuit", "Chaque espace peut être clair ou sombre.")],
