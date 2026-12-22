@@ -91,12 +91,12 @@ strip = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))
 def schema(key, lang):
     p, t = PAGES[key][lang], T[lang]; here = SITE + p["url"]
     graph = [
-        {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Yor", "url": f"{SITE}/", "logo": {"@type": "ImageObject", "url": f"{SITE}/img/icon-512.png", "width": 512, "height": 512}, "sameAs": [REPO]},
-        {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "Yor", "alternateName": "Yor Browser", "url": f"{SITE}/", "inLanguage": ["en", "fr"], "publisher": {"@id": f"{SITE}/#org"}},
+        {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Yor Browser", "alternateName": ["Yor", "yorbrowser"], "url": f"{SITE}/", "logo": {"@type": "ImageObject", "url": f"{SITE}/img/icon-512.png", "width": 512, "height": 512}, "sameAs": ["https://github.com/yorbrowser", REPO]},
+        {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "Yor Browser", "alternateName": ["Yor", "yorbrowser", "yorbrowser.com"], "url": f"{SITE}/", "inLanguage": ["en", "fr"], "publisher": {"@id": f"{SITE}/#org"}},
         {"@type": "WebPage", "@id": here, "url": here, "name": p["title"], "description": p["desc"], "inLanguage": lang, "isPartOf": {"@id": f"{SITE}/#site"}, "dateModified": D.BUILT},
     ]
     if key in ("home", "download", "arc-windows", "arc-linux"):
-        graph.append({"@type": "SoftwareApplication", "@id": f"{SITE}/#app", "name": "Yor", "description": t["app"], "applicationCategory": "BrowserApplication", "operatingSystem": "Windows 10, Windows 11, Linux", "processorRequirements": "x86-64", "softwareVersion": D.VERSION, "datePublished": D.DATE, "downloadUrl": f"{SITE}{url('download', lang)}", "license": "https://opensource.org/license/mit", "isAccessibleForFree": True, "screenshot": f"{SITE}/img/home-1400.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": f"{SITE}/#org"}})
+        graph.append({"@type": "SoftwareApplication", "@id": f"{SITE}/#app", "name": "Yor Browser", "alternateName": "Yor", "description": t["app"], "applicationCategory": "BrowserApplication", "operatingSystem": "Windows 10, Windows 11, Linux", "processorRequirements": "x86-64", "softwareVersion": D.VERSION, "datePublished": D.DATE, "downloadUrl": f"{SITE}{url('download', lang)}", "license": "https://opensource.org/license/mit", "isAccessibleForFree": True, "screenshot": f"{SITE}/img/home-1400.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": f"{SITE}/#org"}})
     if key != "home":
         graph.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Yor", "item": SITE + url("home", lang)}, {"@type": "ListItem", "position": 2, "name": p["tab"], "item": here}]})
     if p.get("qa"):
@@ -121,7 +121,7 @@ def page(key, lang):
 <title>{e(p["title"])}</title>
 <meta name="description" content="{e(p["desc"])}">
 {f'<link rel="canonical" href="{SITE}{p["url"]}">' if real else '<meta name="robots" content="noindex">'}{alt}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Yor"><meta property="og:title" content="{e(p["title"])}"><meta property="og:description" content="{e(p["desc"])}"><meta property="og:url" content="{SITE}{p["url"]}"><meta property="og:image" content="{SITE}/img/og-{lang}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(t["og"])}"><meta property="og:locale" content="{t["locale"]}"><meta property="og:locale:alternate" content="{T[other]["locale"]}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Yor Browser"><meta property="og:title" content="{e(p["title"])}"><meta property="og:description" content="{e(p["desc"])}"><meta property="og:url" content="{SITE}{p["url"]}"><meta property="og:image" content="{SITE}/img/og-{lang}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(t["og"])}"><meta property="og:locale" content="{t["locale"]}"><meta property="og:locale:alternate" content="{T[other]["locale"]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#9db6ff">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
@@ -169,7 +169,7 @@ def main():
             if key != "404": urls += f"<url><loc>{SITE}{u}</loc><lastmod>{D.BUILT}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{both[x]["url"]}"/>' for l, x in (("en", "en"), ("fr", "fr"), ("x-default", "en"))) + "</url>\n"
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    (OUT / "site.webmanifest").write_text(json.dumps({"name": "Yor", "short_name": "Yor", "icons": [{"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png"}], "theme_color": "#9db6ff", "background_color": "#ffffff", "start_url": "/", "display": "browser"}))
+    (OUT / "site.webmanifest").write_text(json.dumps({"name": "Yor Browser", "short_name": "Yor", "icons": [{"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png"}], "theme_color": "#9db6ff", "background_color": "#ffffff", "start_url": "/", "display": "browser"}))
     sha = base64.b64encode(hashlib.sha256(BOOT.encode()).digest()).decode()
     (HERE / "nginx.conf").write_text((HERE / "nginx.conf.in").read_text().replace("@BOOT@", sha))
     for f in OUT.rglob("*"):

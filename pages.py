@@ -5,13 +5,13 @@ T = {
    spaces=("Blue", "Pink", "Violet", "Forest", "Midnight"), get="Download Yor", getwin="Download for Windows", getlin="Download for Linux", getit="Download",
    state=dict(y="Yes", p="Partly", n="No"), feature="Feature", keys="Shortcut", does="What it does", og="Yor, a browser with its tabs in a sidebar",
    app="A free, open-source browser for Windows and Linux with spaces, pinned tabs, a command bar and Split View, in the spirit of Arc.",
-   foot='Yor is an unofficial fork of <a href="https://github.com/crabrowser/cra">Cra</a>, the open-source Mac browser by Victor Kildahl. MIT licence. Arc is a trademark of The Browser Company, which has no part in this project.'),
+   foot='Yor Browser is an unofficial fork of <a href="https://github.com/crabrowser/cra">Cra</a>, the open-source Mac browser by Victor Kildahl. MIT licence. Arc is a trademark of The Browser Company, which has no part in this project.'),
  "fr": dict(name="Français", locale="fr_FR", skip="Aller à la page", menu="Ouvrir le menu", links="Toutes les pages", product="Yor", arc="Vous venez d'Arc ?",
    about=dict([("features", "Ce qui marche, ligne par ligne"), ("keys", "Ceux d'Arc, avec Ctrl"), ("news", "Ce qu'apporte l'alpha 4"), ("arc-windows", "Retrouvez votre barre latérale"), ("arc-linux", "Il n'est jamais venu. Yor, si"), ("arc-mac", "Prenez Cra, dont Yor est issu"), ("move", "Gardez vos espaces et vos onglets"), ("arc-end", "Ce qui s'arrête, quoi sauver")]), find="Chercher sur le site", ask="Chercher sur le site…", nav="Pages", crumb="Vous êtes ici", dock="Couleurs", wear="Couleur :", goto="Aller à la page", bug="Signaler un bug",
    spaces=("Bleu", "Rose", "Violet", "Forêt", "Minuit"), get="Télécharger Yor", getwin="Télécharger pour Windows", getlin="Télécharger pour Linux", getit="Télécharger",
    state=dict(y="Oui", p="En partie", n="Non"), feature="Fonction", keys="Raccourci", does="Ce qu'il fait", og="Yor, un navigateur avec ses onglets sur le côté",
    app="Un navigateur gratuit et open source pour Windows et Linux, avec des espaces, des onglets épinglés, une barre de commande et le Split View, dans l'esprit d'Arc.",
-   foot='Yor est un fork non officiel de <a href="https://github.com/crabrowser/cra">Cra</a>, le navigateur open source pour Mac de Victor Kildahl. Licence MIT. Arc est une marque de The Browser Company, qui ne participe pas à ce projet.'),
+   foot='Yor Browser est un fork non officiel de <a href="https://github.com/crabrowser/cra">Cra</a>, le navigateur open source pour Mac de Victor Kildahl. Licence MIT. Arc est une marque de The Browser Company, qui ne participe pas à ce projet.'),
 }
 
 HOME = """
@@ -38,7 +38,7 @@ def home(c):
     return HOME.format(**c)
 
 EN = home(dict(
- h1="<span>Arc is gone.</span> Keep the sidebar.", intro="A free, open-source browser for Windows and Linux, with your tabs on the side.",
+ h1="<span>Arc is gone.</span> Keep the sidebar.", intro="Yor Browser is free and open source, for Windows and Linux, with your tabs on the side.",
  see="See what works", fine="Alpha {{alpha}} · Windows 10 and 11, Linux · 64-bit Intel and AMD",
  a1="Yor's window: a blue sidebar with favorites, pinned tabs and a folder, beside a page", a2="The Work space in pink, with a project board open", a3="The Reading space in violet, with an article open", a4="A dark space at night, with an article open", a5="Two pages side by side in Yor",
  s1="One space per thing you do", steps=[("Home", "Its favorites, pinned tabs and folders."), ("Work", "Another space, other tabs, another colour."), ("Reading", "Alt 3 brings you here. So does a swipe."), ("Night", "Each space can be light or dark.")],
@@ -52,7 +52,7 @@ EN = home(dict(
  n1="What isn't there yet", missing=["Page translation", "The see-through window", "Computers with an ARM processor", "A signed Windows installer: Windows shows a warning", "AI features, and none are planned for now"], n2="What works, and what works partly",
  q1="Questions", q2="All the questions", e1="Make it yours."))
 FR = home(dict(
- h1="<span>Arc, c'est fini.</span> Gardez la barre latérale.", intro="Un navigateur gratuit et open source pour Windows et Linux, avec vos onglets sur le côté.",
+ h1="<span>Arc, c'est fini.</span> Gardez la barre latérale.", intro="Yor Browser est gratuit et open source, pour Windows et Linux, avec vos onglets sur le côté.",
  see="Voir ce qui marche", fine="Alpha {{alpha}} · Windows 10 et 11, Linux · Intel et AMD 64 bits",
  a1="La fenêtre de Yor : une barre latérale bleue avec favoris, onglets épinglés et dossier, à côté d'une page", a2="L'espace Travail en rose, avec un tableau de projet ouvert", a3="L'espace Lecture en violet, avec un article ouvert", a4="Un espace sombre pour la nuit, avec un article ouvert", a5="Deux pages côte à côte dans Yor",
  s1="Un espace pour chaque chose", steps=[("Maison", "Ses favoris, ses onglets épinglés, ses dossiers."), ("Travail", "Un autre espace, d'autres onglets, une autre couleur."), ("Lecture", "Alt 3 vous y amène. Un glissement aussi."), ("Nuit", "Chaque espace peut être clair ou sombre.")],
@@ -78,6 +78,7 @@ QA_EN = [
  ("Does it run on ARM computers?", "<p>Not yet. It needs a 64-bit Intel or AMD processor.</p>"),
  ("What does Yor send about me?", "<p>No usage statistics. Your tabs, spaces and settings are files on your computer. <a href=\"{{privacy}}\">What the browser does ask the network for</a>.</p>"),
  ("How do updates arrive?", "<p>The Windows installer, the AppImage and the unpacked folder update themselves and check each update's signature. With a .deb, .rpm or Arch package, Yor tells you when a version is out.</p>"),
+ ("Is Yor Browser related to Tor Browser?", "<p>No, only the names look alike. Yor is an everyday browser with its tabs in a sidebar, like Arc. It doesn't use the Tor network and doesn't hide your IP address.</p>"),
  ("Why are the files still called Cra?", "<p>The project took the name Yor on 22 December 2026, after alpha {{alpha}} was built. That version still shows the old name, Cra.</p>"),
 ]
 QA_FR = [
@@ -92,6 +93,7 @@ QA_FR = [
  ("Et sur les ordinateurs ARM ?", "<p>Pas encore. Il faut un processeur Intel ou AMD 64 bits.</p>"),
  ("Que dit Yor de moi ?", "<p>Aucune statistique d'utilisation. Vos onglets, vos espaces et vos réglages sont des fichiers sur votre ordinateur. <a href=\"{{privacy}}\">Ce que le navigateur demande au réseau</a>.</p>"),
  ("Comment arrivent les mises à jour ?", "<p>L'installateur Windows, l'AppImage et le dossier décompressé se mettent à jour tout seuls et vérifient la signature de chaque mise à jour. Avec un paquet .deb, .rpm ou Arch, Yor vous prévient quand une version sort.</p>"),
+ ("Yor Browser a-t-il un lien avec Tor Browser ?", "<p>Non, seuls les noms se ressemblent. Yor est un navigateur de tous les jours, avec ses onglets sur le côté comme Arc. Il n'utilise pas le réseau Tor et ne cache pas votre adresse IP.</p>"),
  ("Pourquoi les fichiers s'appellent-ils encore Cra ?", "<p>Le projet a pris le nom Yor le 22 décembre 2026, après la fabrication de l'alpha {{alpha}}. Cette version affiche encore l'ancien nom, Cra.</p>"),
 ]
 pick = lambda qa, *n: [qa[i] for i in n]
@@ -129,8 +131,8 @@ def compare(fr):
 def p(u, tab, title, desc, h1="", intro="", body="", qa=None): return dict(url=u, tab=tab, title=title, desc=desc, h1=h1, intro=intro, body=body, qa=qa)
 PAGES = {
 "home": dict(
- en=p("/", "Home", "Yor: a free Arc-like browser for Windows and Linux", "Yor is a free, open-source browser with its tabs in a sidebar: spaces, pinned tabs, a command bar and Split View. An Arc alternative for Windows and Linux.", body=EN, qa=pick(QA_EN, 0, 1, 2, 3, 6)),
- fr=p("/fr", "Accueil", "Yor : le navigateur façon Arc pour Windows et Linux", "Yor est un navigateur gratuit et open source avec ses onglets sur le côté : espaces, onglets épinglés, barre de commande et Split View. Une alternative à Arc.", body=FR, qa=pick(QA_FR, 0, 1, 2, 3, 6))),
+ en=p("/", "Home", "Yor Browser: a free Arc-like browser for Windows and Linux", "Yor Browser is free and open source, with its tabs in a sidebar: spaces, pinned tabs, a command bar, Split View. An Arc alternative for Windows and Linux.", body=EN, qa=pick(QA_EN, 0, 1, 2, 3, 6)),
+ fr=p("/fr", "Accueil", "Yor Browser : le navigateur façon Arc pour Windows et Linux", "Yor Browser est gratuit et open source, avec ses onglets sur le côté : espaces, onglets épinglés, barre de commande, Split View. Une alternative à Arc.", body=FR, qa=pick(QA_FR, 0, 1, 2, 3, 6))),
 "features": dict(
  en=p("/features", "Features", "Yor features: what works, line by line against Arc", "Spaces, pinned tabs, Split View, Peek, Boosts, Chrome extensions and more: every feature of Arc, and whether Yor has it on Windows and Linux today.", "What works, line by line", "Every feature people ask about, beside Arc's. Yor is an alpha, so some lines say partly and a few say no.",
   '<p class="legend"><span class="yes">Works</span><span class="part">Works partly, the note says what is missing</span><span class="no">Not there</span></p>{{table}}{{shot:theme|The theme editor in Yor: pick a space\'s colours, their strength and their grain}}<h2>Try it</h2><p>It installs beside your current browser and doesn\'t touch it.</p><div class="acts">{{get}}</div>'),
