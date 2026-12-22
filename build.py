@@ -149,7 +149,7 @@ def page(key, lang):
 <main id="page" tabindex="-1">
 """
     foot = f"""</main>
-<footer><div class="wrap foot"><p>{fill(t["foot"], lang)}</p><div class="dock" role="group" aria-label="{t["dock"]}">{spaces}</div><ul>{"".join(f'<li><a href="{url(k, lang)}">{PAGES[k][lang]["tab"]}</a></li>' for k in ("download", "features", "compare", *ARC, "keys", "faq", "privacy", "legal", "news"))}<li><a href="{REPO}">GitHub</a></li><li><a href="{DISCORD}">Discord</a></li><li><a href="{REPO}/issues">{t["bug"]}</a></li></ul></div></footer>
+<footer><div class="wrap foot"><p>{fill(t["foot"], lang)}</p><div class="dock" role="group" aria-label="{t["dock"]}">{spaces}</div><ul>{"".join(f'<li><a href="{url(k, lang)}">{PAGES[k][lang]["tab"]}</a></li>' for k in ("download", "features", "compare", *ARC, "keys", "faq", "support", "privacy", "legal", "news"))}<li><a href="{REPO}">GitHub</a></li><li><a href="{DISCORD}">Discord</a></li><li><a href="{REPO}/issues">{t["bug"]}</a></li></ul></div></footer>
 <dialog class="k" aria-label="{t["find"]}"><input type="text" placeholder="{t["ask"]}" aria-label="{t["find"]}" autocomplete="off" spellcheck="false"><ul>{find}</ul></dialog>
 </body></html>"""
     curl = lambda x: re.sub(r"(?<=[^\W\d_])'(?=[^\W\d_])", "\u2019", x)
