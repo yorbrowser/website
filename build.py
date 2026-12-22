@@ -159,6 +159,29 @@ def page(key, lang):
         body = f'<div class="head"><div class="wrap">{crumb}<h1>{p["h1"]}</h1><p>{intro}</p></div>{bigy("h")}</div><div class="wrap prose">{body}</div>'
     return re.sub(r"(<script.*?</script>|<[^>]*>)|([^<]+)", lambda m: m[1] or curl(m[2]), head + fill(body, lang, key) + foot, flags=re.S)
 
+def llms():
+    """The site in one text, for the programs that read rather than look: llmstxt.org. Made of the pages' own words."""
+    line = lambda k: f"- [{PAGES[k]['en']['title']}]({SITE}{PAGES[k]['en']['url']}): {PAGES[k]['en']['desc']}"
+    qa = "\n\n".join(f"### {strip(q)}\n{strip(fill(a, 'en'))}" for q, a in PAGES["faq"]["en"]["qa"])
+    return f"""# Yor Browser
+
+> {T["en"]["app"]}
+
+- Website: {SITE}
+- Source code: {REPO} (MIT licence)
+- Current version: {D.VERSION}, {D.DATE}
+- Systems: Windows 10 and 11, Linux (.deb, .rpm, Arch package, AppImage), 64-bit Intel or AMD
+- Price: free, no account
+- Engine: Chromium
+- Origin: an unofficial fork of Cra, Victor Kildahl's open-source browser for Mac. Not made by The Browser Company, and not related to Tor Browser
+
+## Pages
+{chr(10).join(line(k) for k in PAGES if k not in ("404", "legal"))}
+
+## Questions
+{qa}
+"""
+
 def main():
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(HERE / "static", OUT)
@@ -169,6 +192,7 @@ def main():
             f.parent.mkdir(parents=True, exist_ok=True); f.write_text(page(key, lang))
             if key != "404": urls += f"<url><loc>{SITE}{u}</loc><lastmod>{D.BUILT}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{both[x]["url"]}"/>' for l, x in (("en", "en"), ("fr", "fr"), ("x-default", "en"))) + "</url>\n"
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
+    (OUT / "llms.txt").write_text(llms())
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     (OUT / "site.webmanifest").write_text(json.dumps({"name": "Yor Browser", "short_name": "Yor", "icons": [{"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png"}], "theme_color": "#9db6ff", "background_color": "#ffffff", "start_url": "/", "display": "browser"}))
     sha = base64.b64encode(hashlib.sha256(BOOT.encode()).digest()).decode()
