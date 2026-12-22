@@ -1,6 +1,8 @@
 # Everything that changes from one release to the next.
 SITE = "https://yorbrowser.com"
 REPO = "https://github.com/yorbrowser/yor"
+# Visits, counted without cookies by our own Umami. The number is public.
+STATS, SITE_ID = "https://stats.yorbrowser.com", "5ddfe833-623f-437e-ad79-2bcd27aff007"
 DISCORD = "https://discord.gg/dT5fgt6yVk"
 VERSION, TAG, DATE = "0.1.0-alpha.4", "desktop-v0.1.0-alpha.4", "2026-12-22"
 BUILT = "2026-12-22"

@@ -80,3 +80,11 @@ if (root.classList.contains("anim")) {
   live.forEach(([e]) => eye.observe(e));
   addEventListener("scroll", draw, { passive: true }); addEventListener("resize", draw);
 }
+
+/* What is downloaded and where people go next, for our own count of visits (Umami, no cookies). */
+addEventListener("click", (e) => {
+  const a = e.target.closest?.("a[href^='http']"); if (!a || !window.umami) return;
+  const file = a.href.match(/releases\/download\/.*\/([^/]+)$/)?.[1], kinds = { exe: "Windows", deb: "deb", rpm: "rpm", AppImage: "AppImage" };
+  if (file) umami.track("download", { file: kinds[file.split(".").pop()] ?? (file.includes(".pkg.") ? "Arch" : file.includes("SHA256") ? "checksums" : "folder") });
+  else if (a.hostname !== location.hostname) umami.track("leave", { to: a.hostname });
+});

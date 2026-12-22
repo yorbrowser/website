@@ -130,6 +130,7 @@ def page(key, lang):
 <script>{BOOT}</script>
 <link rel="stylesheet" href="{stamp("style.css")}">
 <script src="{stamp("site.js")}" defer></script>
+<script defer src="{D.STATS}/script.js" data-website-id="{D.SITE_ID}" data-domains="yorbrowser.com" data-do-not-track="true"></script>
 <script type="application/ld+json">{schema(key, lang) if real else "{}"}</script>
 </head>
 <body>

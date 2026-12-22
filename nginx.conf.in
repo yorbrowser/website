@@ -4,7 +4,7 @@ server {
   server_tokens off; access_log off; absolute_redirect off;
   gzip_static on; charset utf-8;
   if ($host = www.yorbrowser.com) { return 301 https://yorbrowser.com$request_uri; }
-  add_header Content-Security-Policy "default-src 'none'; script-src 'self' 'sha256-@BOOT@'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" always;
+  add_header Content-Security-Policy "default-src 'none'; script-src 'self' 'sha256-@BOOT@' https://stats.yorbrowser.com; connect-src https://stats.yorbrowser.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" always;
   add_header X-Content-Type-Options nosniff always;
   add_header Referrer-Policy strict-origin-when-cross-origin always;
   add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
