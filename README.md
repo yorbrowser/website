@@ -19,4 +19,6 @@ It is a static site, in English and French, with no dependency: a Python script 
 
 For a release: change `data.py`, write the news in `pages.py`, run both scripts, and push.
 
+Once deployed, `python3 indexnow.py` tells Bing which pages are new.
+
 The code is under the MIT licence. The fonts, Gabarito and Inter, are under the SIL Open Font License, in `static/fonts`.

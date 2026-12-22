@@ -22,6 +22,7 @@ GLYPH = {  # The little squares beside the tabs, drawn as the sites' icons in th
     "arc-mac": ("#7c7f95", '<rect x="13" y="16" width="38" height="25" rx="5"/><path d="M24 50h16"/>'), "arc-linux": ("#2b2f45", '<path d="m18 22 11 10-11 10M34 44h13"/>'), "move": ("#d9379f", '<path d="M14 32h32M34 19l13 13-13 13"/>'),
     "keys": ("#0b6a5c", '<rect x="11" y="19" width="42" height="26" rx="6"/><path d="M22 37h20"/>'), "download": ("#103ddf", '<path d="M32 14v26M20 30l12 12 12-12M18 50h28"/>'),
     "faq": ("#e29a00", '<path d="M23 25c0-13 19-12 19-1 0 7-10 7-10 14M32 47v1"/>'), "news": ("#d3336b", '<path d="M18 20h28M18 32h28M18 44h16"/>'),
+    "arc-end": ("#b3261e", '<circle cx="32" cy="32" r="18"/><path d="M32 21v12l8 5"/>'), "legal": ("#5a5e78", '<path d="M32 14v35M20 49h24M15 22h34M15 22l-5 13h11zM49 22l-6 13h11z" stroke-width="4"/>'),
     "privacy": ("#1f9d6b", '<path d="M32 13 48 19v13c0 10-7 16-16 20-9-4-16-10-16-20V19z"/>'),
 }
 glyph = lambda k: f'<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="{GLYPH[k][0]}"/><g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">{GLYPH[k][1]}</g></svg>'
@@ -102,8 +103,8 @@ def schema(key, lang):
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(fill(a, lang))}} for q, a in p["qa"]]})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
-ARC = ("arc-windows", "arc-linux", "arc-mac", "move")
-PINNED, TODAY = ("home", "features", "compare", "arc-windows", "arc-linux", "arc-mac", "move", "keys"), ("faq", "news", "privacy")
+ARC = ("arc-end", "arc-windows", "arc-linux", "arc-mac", "move")
+PINNED, TODAY = ("home", "features", "compare", "arc-end", "arc-windows", "arc-linux", "arc-mac", "move", "keys"), ("faq", "news", "privacy", "legal")
 def page(key, lang):
     p, t = PAGES[key][lang], T[lang]; other = "fr" if lang == "en" else "en"; real = key != "404"
     row = lambda k: f'<li><a class="row" href="{url(k, lang)}"{" aria-current=page" if k == key else ""}>{glyph(k)}{PAGES[k][lang]["tab"]}</a></li>'
@@ -147,7 +148,7 @@ def page(key, lang):
 <main id="page" tabindex="-1">
 """
     foot = f"""</main>
-<footer><div class="wrap foot"><p>{fill(t["foot"], lang)}</p><div class="dock" role="group" aria-label="{t["dock"]}">{spaces}</div><ul>{"".join(f'<li><a href="{url(k, lang)}">{PAGES[k][lang]["tab"]}</a></li>' for k in ("download", "features", "compare", *ARC, "keys", "faq", "privacy", "news"))}<li><a href="{REPO}">GitHub</a></li><li><a href="{REPO}/issues">{t["bug"]}</a></li></ul></div></footer>
+<footer><div class="wrap foot"><p>{fill(t["foot"], lang)}</p><div class="dock" role="group" aria-label="{t["dock"]}">{spaces}</div><ul>{"".join(f'<li><a href="{url(k, lang)}">{PAGES[k][lang]["tab"]}</a></li>' for k in ("download", "features", "compare", *ARC, "keys", "faq", "privacy", "legal", "news"))}<li><a href="{REPO}">GitHub</a></li><li><a href="{REPO}/issues">{t["bug"]}</a></li></ul></div></footer>
 <dialog class="k" aria-label="{t["find"]}"><input type="text" placeholder="{t["ask"]}" aria-label="{t["find"]}" autocomplete="off" spellcheck="false"><ul>{find}</ul></dialog>
 </body></html>"""
     curl = lambda x: re.sub(r"(?<=[^\W\d_])'(?=[^\W\d_])", "\u2019", x)
