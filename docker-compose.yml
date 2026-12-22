@@ -1,0 +1,25 @@
+# For Dokploy: it builds the site and answers on yorbrowser.com and www.yorbrowser.com, with a Let's Encrypt certificate.
+services:
+  yor-site:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.services.yor-site.loadbalancer.server.port=80
+      - traefik.http.routers.yor-site.rule=Host(`yorbrowser.com`) || Host(`www.yorbrowser.com`)
+      - traefik.http.routers.yor-site.entrypoints=websecure
+      - traefik.http.routers.yor-site.tls.certresolver=letsencrypt
+      - traefik.http.routers.yor-site.service=yor-site
+      - traefik.http.routers.yor-site-http.rule=Host(`yorbrowser.com`) || Host(`www.yorbrowser.com`)
+      - traefik.http.routers.yor-site-http.entrypoints=web
+      - traefik.http.routers.yor-site-http.middlewares=redirect-to-https@file
+      - traefik.http.routers.yor-site-http.service=yor-site
+
+networks:
+  dokploy-network:
+    external: true
