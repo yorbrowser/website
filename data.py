@@ -4,13 +4,13 @@ REPO = "https://github.com/yorbrowser/yor"
 # Visits, counted without cookies by our own Umami. The number is public.
 STATS, SITE_ID = "https://stats.yorbrowser.com", "5ddfe833-623f-437e-ad79-2bcd27aff007"
 DISCORD = "https://discord.gg/dT5fgt6yVk"
-VERSION, TAG, DATE = "0.1.0-beta.1", "desktop-v0.1.0-beta.1", "2026-12-23"
+VERSION, TAG, DATE = "0.1.0-beta.2", "desktop-v0.1.0-beta.2", "2026-12-23"
 BUILT = "2026-12-23"
 ALPHA = VERSION.rsplit(".", 1)[1]
 BASE = f"{REPO}/releases/download/{TAG}/"
 FILES = {  # key: (file, MB)
     "win": (f"Yor-Setup-{VERSION}.exe", 185), "deb": (f"yor-browser_{VERSION}_amd64.deb", 209),
-    "rpm": (f"yor-browser-{VERSION}-1.x86_64.rpm", 235), "arch": ("yor-browser-0.1.0beta.1-1-x86_64.pkg.tar.zst", 235),
+    "rpm": (f"yor-browser-{VERSION}-1.x86_64.rpm", 235), "arch": ("yor-browser-0.1.0beta.2-1-x86_64.pkg.tar.zst", 235),
     "app": (f"Yor-{VERSION}-x86_64.AppImage", 222), "tar": ("yor-linux-x64.tar.zst", 231),
 }
 # (feature, French), Arc, Yor: y yes, p partly, n no; the note in both languages.
