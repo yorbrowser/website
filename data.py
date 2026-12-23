@@ -9,9 +9,9 @@ BUILT = "2026-12-23"
 ALPHA = VERSION.rsplit(".", 1)[1]
 BASE = f"{REPO}/releases/download/{TAG}/"
 FILES = {  # key: (file, MB)
-    "win": (f"Yor-Setup-{VERSION}.exe", 185), "deb": (f"yor-browser_{VERSION}_amd64.deb", 209),
-    "rpm": (f"yor-browser-{VERSION}-1.x86_64.rpm", 235), "arch": ("yor-browser-0.1.0beta.2-1-x86_64.pkg.tar.zst", 235),
-    "app": (f"Yor-{VERSION}-x86_64.AppImage", 222), "tar": ("yor-linux-x64.tar.zst", 231),
+    "win": (f"Yor-Setup-{VERSION}.exe", 187), "deb": (f"yor-browser_{VERSION}_amd64.deb", 214),
+    "rpm": (f"yor-browser-{VERSION}-1.x86_64.rpm", 241), "arch": ("yor-browser-0.1.0beta.2-1-x86_64.pkg.tar.zst", 241),
+    "app": (f"Yor-{VERSION}-x86_64.AppImage", 227), "tar": ("yor-linux-x64.tar.zst", 236),
 }
 # (feature, French), Arc, Yor: y yes, p partly, n no; the note in both languages.
 TABLE = [
