@@ -178,6 +178,7 @@ html:not(.anim) .stack .shot:nth-child(n+2){display:none}
 .prose>p,.prose>ul,.prose>ol{max-width:42em}.prose>:is(p,ul,ol)+p{margin-top:16px}.prose>ul,.prose>ol{margin-top:14px;display:grid;gap:9px;padding-left:22px}
 .prose>ul li{list-style:disc}.prose>ol li{list-style:decimal}.prose li::marker{color:var(--accent);font-weight:700}
 .prose .shot{margin:40px 0}.prose .acts{margin-top:28px}.prose .faq{margin-top:20px}
+pre{font:.88em/1.6 ui-monospace,"Cascadia Code",Consolas,monospace;background:color-mix(in srgb,var(--text) 7%,transparent);padding:14px 16px;border-radius:12px;overflow-x:auto}
 code{font:.88em/1.5 ui-monospace,"Cascadia Code",Consolas,monospace;background:color-mix(in srgb,var(--text) 7%,transparent);padding:.18em .42em;border-radius:6px;overflow-wrap:anywhere}
 .tw{overflow-x:auto;margin-top:22px;scrollbar-width:thin}
 table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}

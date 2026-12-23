@@ -22,6 +22,7 @@ GLYPH = {  # The little squares beside the tabs, drawn as the sites' icons in th
     "arc-windows": ("#1677d2", '<path d="M16 18h13v13H16zM35 18h13v13H35zM16 36h13v12H16zM35 36h13v12H35z" fill="#fff" stroke="none"/>'),
     "arc-mac": ("#7c7f95", '<rect x="13" y="16" width="38" height="25" rx="5"/><path d="M24 50h16"/>'), "arc-linux": ("#2b2f45", '<path d="m18 22 11 10-11 10M34 44h13"/>'), "move": ("#d9379f", '<path d="M14 32h32M34 19l13 13-13 13"/>'),
     "keys": ("#0b6a5c", '<rect x="11" y="19" width="42" height="26" rx="6"/><path d="M22 37h20"/>'), "download": ("#103ddf", '<path d="M32 14v26M20 30l12 12 12-12M18 50h28"/>'),
+    "tiling": ("#0f8f7a", '<path d="M16 18h32v28H16zM30 18v28M30 32h18"/>'),
     "faq": ("#e29a00", '<path d="M23 25c0-13 19-12 19-1 0 7-10 7-10 14M32 47v1"/>'), "news": ("#d3336b", '<path d="M18 20h28M18 32h28M18 44h16"/>'),
     "arc-end": ("#b3261e", '<circle cx="32" cy="32" r="18"/><path d="M32 21v12l8 5"/>'), "legal": ("#5a5e78", '<path d="M32 14v35M20 49h24M15 22h34M15 22l-5 13h11zM49 22l-6 13h11z" stroke-width="4"/>'),
     "privacy": ("#1f9d6b", '<path d="M32 13 48 19v13c0 10-7 16-16 20-9-4-16-10-16-20V19z"/>'),

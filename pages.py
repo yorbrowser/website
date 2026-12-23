@@ -109,6 +109,7 @@ def downloads(fr):
 {row("arch", "Arch, Manjaro", "<code>sudo pacman -U {{name:arch}}</code>", "")}
 {row("app", "AppImage", s("For any other distribution. Make it executable, then open it. It updates itself.", "Pour toute autre distribution. Rendez-la exécutable, puis ouvrez-la. Elle se met à jour."), "")}
 {row("tar", s("Without root", "Sans droits root"), s("Unpack it and run <code>yor/install.sh</code>. It installs for you alone and updates itself.", "Décompressez-la et lancez <code>yor/install.sh</code>. Elle s'installe pour vous seul et se met à jour."), "")}</div>
+<p>{s('On Sway, i3, Hyprland or another tiling desktop? <a href="{{tiling}}">How Yor behaves there</a>.', 'Sous Sway, i3, Hyprland ou un autre bureau en mosaïque ? <a href="{{tiling}}">Comment Yor s\'y comporte</a>.')}</p>
 <h2 id="mac">Mac</h2><p>{s('Yor has no Mac version. <a href="https://crabrowser.app/download">Cra</a>, the browser it comes from, is made for Mac. <a href="{{arc-mac}}">More about that</a>.', 'Yor ne sort pas sur Mac. <a href="https://crabrowser.app/download">Cra</a>, le navigateur dont il est issu, est fait pour ça. <a href="{{arc-mac}}">En savoir plus</a>.')}</p>
 <h2>{s("Before you install", "Avant d'installer")}</h2><ul>
 <li>{s("You need a 64-bit Intel or AMD computer. ARM isn't supported yet.", "Il faut un ordinateur Intel ou AMD 64 bits. ARM n'est pas encore pris en charge.")}</li>
@@ -197,6 +198,29 @@ PAGES = {
 "keys": dict(
  en=p("/shortcuts", "Shortcuts", "Yor keyboard shortcuts for Windows and Linux", "Every main keyboard shortcut in Yor: command bar, spaces, pinned tabs, Split View and more. Arc's shortcuts, with Ctrl in place of Command.", "Keyboard shortcuts", "Arc's shortcuts, with Ctrl in place of ⌘ and Ctrl Alt in place of ⌥⌘. Change any of them in Settings, under Shortcuts.", "{{keys}}{{shot:commandbar|The command bar in Yor, finding an open tab as you type}}"),
  fr=p("/fr/raccourcis", "Raccourcis", "Raccourcis clavier de Yor pour Windows et Linux", "Les principaux raccourcis clavier de Yor : barre de commande, espaces, onglets épinglés, Split View. Ceux d'Arc, avec Ctrl à la place de Commande.", "Raccourcis clavier", "Les raccourcis d'Arc, avec Ctrl à la place de ⌘ et Ctrl Alt à la place de ⌥⌘. Tout se change dans Réglages, Raccourcis.", "{{keys}}{{shot:commandbar|La barre de commande de Yor, qui trouve un onglet ouvert pendant la frappe}}")),
+"tiling": dict(
+ en=p("/tiling", "Sway, i3, Hyprland", "Yor on Sway, i3 and Hyprland: floating small windows", "On Sway, i3 and Hyprland, Yor's small windows float by themselves. For niri and other tiling desktops, here are the rules to add.", "Tiling desktops", "On Sway, i3 and Hyprland, there is nothing to set up. Elsewhere, a rule or two does it.",
+  """<h2>Sway, i3 and Hyprland</h2><p>Yor's browser window takes its place like any other. Its small windows float over it, and the rest doesn't move:</p><ul><li>a <b>little window</b>, at the top right;</li><li>the <b>video window</b> (picture in picture), at the top right too, on every workspace, without taking the keyboard;</li><li><b>Settings</b>, in the middle.</li></ul><p>You can still move, resize or tile them. This came with beta 3.</p>
+<h2>Another tiling desktop</h2><p>Each window has its own name, which your rules can use: <code>yor-little</code>, <code>yor-picture</code> and <code>yor-settings</code>. It's the app ID on Wayland, and the instance on X11. The browser itself is <code>yor</code>.</p><p>In niri, in <code>config.kdl</code>:</p><pre>window-rule {
+    match app-id="^yor-"
+    open-floating true
+}
+window-rule {
+    match app-id="^yor-picture$"
+    open-focused false
+}</pre>
+<h2>Something is off?</h2><p>Tell us which desktop and version you have, <a href="{{repo}}/issues">on GitHub</a>. Sylvain Reynaud first worked out these cases, in his own version of Yor for Sway.</p><div class="acts">{{get}}</div>"""),
+ fr=p("/fr/mosaique", "Sway, i3, Hyprland", "Yor sous Sway, i3 et Hyprland : les petites fenêtres", "Sous Sway, i3 et Hyprland, les petites fenêtres de Yor flottent toutes seules. Pour niri et les autres bureaux en mosaïque, voici les règles.", "Bureaux en mosaïque", "Sous Sway, i3 et Hyprland, il n'y a rien à régler. Ailleurs, une règle ou deux suffisent.",
+  """<h2>Sway, i3 et Hyprland</h2><p>La fenêtre du navigateur prend sa place comme les autres. Ses petites fenêtres flottent par-dessus, et le reste ne bouge pas :</p><ul><li>la <b>petite fenêtre</b>, en haut à droite ;</li><li>la <b>vidéo</b> (picture in picture), en haut à droite aussi, sur tous les espaces de travail, sans prendre le clavier ;</li><li>les <b>réglages</b>, au milieu.</li></ul><p>Vous pouvez toujours les déplacer, les redimensionner ou les remettre en mosaïque. C'est arrivé avec la bêta 3.</p>
+<h2>Un autre bureau en mosaïque</h2><p>Chaque fenêtre a son nom, à utiliser dans vos règles : <code>yor-little</code>, <code>yor-picture</code> et <code>yor-settings</code>. C'est l'app ID sous Wayland, et l'instance sous X11. Le navigateur, lui, s'appelle <code>yor</code>.</p><p>Dans niri, dans <code>config.kdl</code> :</p><pre>window-rule {
+    match app-id="^yor-"
+    open-floating true
+}
+window-rule {
+    match app-id="^yor-picture$"
+    open-focused false
+}</pre>
+<h2>Quelque chose cloche ?</h2><p>Dites-nous quel bureau et quelle version vous avez, <a href="{{repo}}/issues">sur GitHub</a>. Sylvain Reynaud a été le premier à relever ces cas, dans sa propre version de Yor pour Sway.</p><div class="acts">{{get}}</div>""")),
 "faq": dict(
  en=p("/faq", "Questions", "Yor FAQ: price, extensions, Netflix, Arc import, updates", "Is Yor free? Does it run Chrome extensions and Netflix? Can it import Arc? Short answers to the questions people ask about Yor.", "Questions", "Short answers. If yours isn't here, ask it on Discord or GitHub.", '{{qa}}<div class="acts"><a class="btn" href="https://discord.gg/dT5fgt6yVk">Ask on Discord</a><a class="btn quiet" href="{{repo}}/issues">Ask on GitHub</a></div>', qa=QA_EN),
  fr=p("/fr/questions", "Questions", "Questions sur Yor : prix, extensions, Netflix, import d'Arc", "Yor est-il gratuit ? Lit-il les extensions Chrome et Netflix ? Peut-il importer Arc ? Des réponses courtes aux questions qu'on se pose sur Yor.", "Questions", "Des réponses courtes. Si la vôtre n'y est pas, posez-la sur Discord ou GitHub.", '{{qa}}<div class="acts"><a class="btn" href="https://discord.gg/dT5fgt6yVk">Demander sur Discord</a><a class="btn quiet" href="{{repo}}/issues">Demander sur GitHub</a></div>', qa=QA_FR)),
