@@ -64,7 +64,7 @@ def link(m, lang, key=None):
     if k.startswith("mb:"): return f"{FILES[k[3:]][1]} {'Mo' if lang == 'fr' else 'MB'}"
     if k.startswith("shot:"): return shot(*k[5:].split("|"), lang=lang)
     if k == "table": return table(lang)
-    if k == "keys": return keys(lang)
+    if k == "keylist": return keys(lang)
     if k in ("qa", "homefaq"): return faq(PAGES[key][lang]["qa"])
     if k.startswith("get"): return get(lang, k[3:])
     if k.startswith("bigy"): return bigy(k)

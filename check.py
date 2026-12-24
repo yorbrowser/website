@@ -49,6 +49,8 @@ for u, p in pages.items():
                 if hash and hash not in [b.get("id") for _, b in pages[path].tags]: say(f"no anchor {v}")
             elif not (D / path.lstrip("/")).is_file(): say(f"no {v}")
     if "{{" in (D / ("index" if u == "/" else u.lstrip("/") + "")).with_suffix(".html").read_text(): say("a gap left in the text")
+for u in ("/shortcuts", "/fr/raccourcis"):
+    if len([1 for t, a in pages[u].tags if t == "tr"]) < 10: bad.append(f"{u}: the list of shortcuts is missing")
 out = sorted({a["href"] for p in pages.values() for t, a in p.tags if t == "a" and a.get("href", "").startswith("https://")})
 print(*bad, sep="\n"); print(f"{len(pages)} pages, {len(bad)} faults"); (pathlib.Path("/dev/stdout") if "--links" in sys.argv else pathlib.Path("/dev/null")).write_text("\n".join(out) + "\n")
 sys.exit(bool(bad))
