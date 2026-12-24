@@ -4,13 +4,13 @@ REPO = "https://github.com/yorbrowser/yor"
 # Visits, counted without cookies by our own Umami. The number is public.
 STATS, SITE_ID = "https://stats.yorbrowser.com", "5ddfe833-623f-437e-ad79-2bcd27aff007"
 DISCORD = "https://discord.gg/dT5fgt6yVk"
-VERSION, TAG, DATE = "0.1.0-beta.3", "desktop-v0.1.0-beta.3", "2026-12-23"
-BUILT = "2026-12-23"
+VERSION, TAG, DATE = "0.1.0-beta.4", "desktop-v0.1.0-beta.4", "2026-12-24"
+BUILT = "2026-12-24"
 ALPHA = VERSION.rsplit(".", 1)[1]
 BASE = f"{REPO}/releases/download/{TAG}/"
 FILES = {  # key: (file, MB)
     "win": (f"Yor-Setup-{VERSION}.exe", 188), "deb": (f"yor-browser_{VERSION}_amd64.deb", 215),
-    "rpm": (f"yor-browser-{VERSION}-1.x86_64.rpm", 242), "arch": ("yor-browser-0.1.0beta.3-1-x86_64.pkg.tar.zst", 242),
+    "rpm": (f"yor-browser-{VERSION}-1.x86_64.rpm", 242), "arch": ("yor-browser-0.1.0beta.4-1-x86_64.pkg.tar.zst", 242),
     "app": (f"Yor-{VERSION}-x86_64.AppImage", 228), "tar": ("yor-linux-x64.tar.zst", 237),
 }
 # (feature, French), Arc, Yor: y yes, p partly, n no; the note in both languages.
@@ -19,6 +19,7 @@ TABLE = [
   (("Spaces, each with its own colours", "Espaces, chacun avec ses couleurs"), "y", "y", None),
   (("Pinned tabs, favorites, folders", "Onglets épinglés, favoris, dossiers"), "y", "y", None),
   (("Today tabs that archive themselves", "Onglets du jour qui s'archivent seuls"), "y", "y", None),
+  (("Tidy Tabs", "Rangement des onglets en groupes"), "y", "y", ("By rules on your computer, with no AI", "Par des règles sur votre ordinateur, sans IA")),
   (("Profiles", "Profils"), "y", "y", None),
   (("Live folders (GitHub, GitLab, Jira, RSS)", "Dossiers dynamiques (GitHub, GitLab, Jira, RSS)"), "y", "y", None),
   (("Sidebar that hides and slides out", "Barre latérale qui se cache et glisse"), "y", "y", None),
