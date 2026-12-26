@@ -2,7 +2,7 @@
 """Builds the site into dist/: every page in English and French, the sitemap, and the server's configuration."""
 import base64, gzip, hashlib, html, json, pathlib, re, shutil, sys
 import data as D
-from data import SITE, REPO, DISCORD, FILES, BASE
+from data import SITE, REPO, DISCORD, SOCIAL, FILES, BASE
 from pages import PAGES, T
 
 HERE = pathlib.Path(__file__).parent
@@ -93,7 +93,7 @@ strip = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))
 def schema(key, lang):
     p, t = PAGES[key][lang], T[lang]; here = SITE + p["url"]
     graph = [
-        {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Yor Browser", "alternateName": ["Yor", "yorbrowser"], "url": f"{SITE}/", "logo": {"@type": "ImageObject", "url": f"{SITE}/img/icon-512.png", "width": 512, "height": 512}, "sameAs": ["https://github.com/yorbrowser", REPO, DISCORD]},
+        {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Yor Browser", "alternateName": ["Yor", "yorbrowser"], "url": f"{SITE}/", "logo": {"@type": "ImageObject", "url": f"{SITE}/img/icon-512.png", "width": 512, "height": 512}, "sameAs": ["https://github.com/yorbrowser", REPO, DISCORD, *(u for _, u in SOCIAL)]},
         {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "Yor Browser", "alternateName": ["Yor", "yorbrowser", "yorbrowser.com"], "url": f"{SITE}/", "inLanguage": ["en", "fr"], "publisher": {"@id": f"{SITE}/#org"}},
         {"@type": "WebPage", "@id": here, "url": here, "name": p["title"], "description": p["desc"], "inLanguage": lang, "isPartOf": {"@id": f"{SITE}/#site"}, "dateModified": D.BUILT},
     ]
@@ -151,7 +151,7 @@ def page(key, lang):
 <main id="page" tabindex="-1">
 """
     foot = f"""</main>
-<footer><div class="wrap foot"><p>{fill(t["foot"], lang)}</p><div class="dock" role="group" aria-label="{t["dock"]}">{spaces}</div><ul>{"".join(f'<li><a href="{url(k, lang)}">{PAGES[k][lang]["tab"]}</a></li>' for k in ("download", "features", "compare", *ARC, "keys", "faq", "support", "privacy", "legal", "news"))}<li><a href="{REPO}">GitHub</a></li><li><a href="{DISCORD}">Discord</a></li><li><a href="{REPO}/issues">{t["bug"]}</a></li></ul></div></footer>
+<footer><div class="wrap foot"><p>{fill(t["foot"], lang)}</p><div class="dock" role="group" aria-label="{t["dock"]}">{spaces}</div><ul>{"".join(f'<li><a href="{url(k, lang)}">{PAGES[k][lang]["tab"]}</a></li>' for k in ("download", "features", "compare", *ARC, "keys", "faq", "support", "privacy", "legal", "news"))}<li><a href="{REPO}">GitHub</a></li><li><a href="{DISCORD}">Discord</a></li>{"".join(f'<li><a href="{u}" rel="me">{n}</a></li>' for n, u in SOCIAL)}<li><a href="{REPO}/issues">{t["bug"]}</a></li></ul></div></footer>
 <dialog class="k" aria-label="{t["find"]}"><input type="text" placeholder="{t["ask"]}" aria-label="{t["find"]}" autocomplete="off" spellcheck="false"><ul>{find}</ul></dialog>
 </body></html>"""
     curl = lambda x: re.sub(r"(?<=[^\W\d_])'(?=[^\W\d_])", "\u2019", x)

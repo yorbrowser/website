@@ -4,6 +4,7 @@ REPO = "https://github.com/yorbrowser/yor"
 # Visits, counted without cookies by our own Umami. The number is public.
 STATS, SITE_ID = "https://stats.yorbrowser.com", "5ddfe833-623f-437e-ad79-2bcd27aff007"
 DISCORD = "https://discord.gg/dT5fgt6yVk"
+SOCIAL = [("YouTube", "https://www.youtube.com/@yorbrowser"), ("Instagram", "https://www.instagram.com/yor.browser/"), ("TikTok", "https://www.tiktok.com/@yor.browser")]
 VERSION, TAG, DATE = "1.0.0", "desktop-v1.0.0", "2026-12-25"
 BUILT = "2026-12-25"
 ALPHA = VERSION.rsplit(".", 1)[1]
