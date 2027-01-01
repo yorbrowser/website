@@ -5,14 +5,14 @@ REPO = "https://github.com/yorbrowser/yor"
 STATS, SITE_ID = "https://stats.yorbrowser.com", "5ddfe833-623f-437e-ad79-2bcd27aff007"
 DISCORD = "https://discord.gg/dT5fgt6yVk"
 SOCIAL = [("YouTube", "https://www.youtube.com/@yorbrowser"), ("Instagram", "https://www.instagram.com/yor.browser/"), ("TikTok", "https://www.tiktok.com/@yor.browser")]
-VERSION, TAG, DATE = "1.0.3", "desktop-v1.0.3", "2026-12-29"
-BUILT = "2026-12-29"
+VERSION, TAG, DATE = "1.0.4", "desktop-v1.0.4", "2027-01-01"
+BUILT = "2027-01-01"
 ALPHA = VERSION.rsplit(".", 1)[1]
 BASE = f"{REPO}/releases/download/{TAG}/"
 FILES = {  # key: (file, MB)
-    "win": (f"Yor-Setup-{VERSION}.exe", 190), "deb": (f"yor-browser_{VERSION}_amd64.deb", 218),
-    "rpm": (f"yor-browser-{VERSION}-1.x86_64.rpm", 245), "arch": (f"yor-browser-{VERSION}-1-x86_64.pkg.tar.zst", 245),
-    "app": (f"Yor-{VERSION}-x86_64.AppImage", 231), "tar": ("yor-linux-x64.tar.zst", 240),
+    "win": (f"Yor-Setup-{VERSION}.exe", 191), "deb": (f"yor-browser_{VERSION}_amd64.deb", 219),
+    "rpm": (f"yor-browser-{VERSION}-1.x86_64.rpm", 246), "arch": (f"yor-browser-{VERSION}-1-x86_64.pkg.tar.zst", 246),
+    "app": (f"Yor-{VERSION}-x86_64.AppImage", 232), "tar": ("yor-linux-x64.tar.zst", 242),
 }
 # (feature, French), Arc, Yor: y yes, p partly, n no; the note in both languages.
 TABLE = [
