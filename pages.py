@@ -79,7 +79,7 @@ QA_EN = [
  ("What does Yor send about me?", "<p>No usage statistics. Your tabs, spaces and settings are files on your computer. <a href=\"{{privacy}}\">What the browser does ask the network for</a>.</p>"),
  ("How do updates arrive?", "<p>The Windows installer, the AppImage and the unpacked folder update themselves and check each update's signature. With a .deb, .rpm or Arch package, Yor tells you when a version is out and installs it on a click, with your password.</p>"),
  ("Is Yor Browser related to Tor Browser?", "<p>No, only the names look alike. Yor is an everyday browser with its tabs in a sidebar, like Arc. It doesn't use the Tor network and doesn't hide your IP address.</p>"),
- ("I had Cra. What becomes of it?", "<p>Yor was called Cra until alpha 4. Install Yor over it, or let Cra update itself: your tabs, spaces, sign-ins and extensions come along.</p>"),
+ ("I had Cra. What becomes of it?", "<p>Yor was called Cra until alpha 4. Install Yor over it: your tabs, spaces, sign-ins and extensions come along.</p>"),
 ]
 QA_FR = [
  ("Yor est-il gratuit ?", "<p>Oui. Il n'y a rien à payer et aucun compte à créer. Le code est ouvert, sous licence MIT.</p>"),
@@ -94,7 +94,7 @@ QA_FR = [
  ("Que dit Yor de moi ?", "<p>Aucune statistique d'utilisation. Vos onglets, vos espaces et vos réglages sont des fichiers sur votre ordinateur. <a href=\"{{privacy}}\">Ce que le navigateur demande au réseau</a>.</p>"),
  ("Comment arrivent les mises à jour ?", "<p>L'installateur Windows, l'AppImage et le dossier décompressé se mettent à jour tout seuls et vérifient la signature de chaque mise à jour. Avec un paquet .deb, .rpm ou Arch, Yor vous prévient quand une version sort et l'installe en un clic, avec votre mot de passe.</p>"),
  ("Yor Browser a-t-il un lien avec Tor Browser ?", "<p>Non, seuls les noms se ressemblent. Yor est un navigateur de tous les jours, avec ses onglets sur le côté comme Arc. Il n'utilise pas le réseau Tor et ne cache pas votre adresse IP.</p>"),
- ("J'avais Cra. Que devient-il ?", "<p>Yor s'appelait Cra jusqu'à l'alpha 4. Installez Yor par-dessus, ou laissez Cra se mettre à jour : vos onglets, vos espaces, vos connexions et vos extensions suivent.</p>"),
+ ("J'avais Cra. Que devient-il ?", "<p>Yor s'appelait Cra jusqu'à l'alpha 4. Installez Yor par-dessus : vos onglets, vos espaces, vos connexions et vos extensions suivent.</p>"),
 ]
 pick = lambda qa, *n: [qa[i] for i in n]
 
